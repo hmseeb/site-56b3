@@ -1,0 +1,547 @@
+/* ==========================================================================
+   Amayesing Floors — flooring installation, ZIP code 65802
+   Palette is taken from the work itself: oak plank tones, walnut edges,
+   and the pale chalky grey of a prepared subfloor.
+   ========================================================================== */
+
+:root {
+  --paper:      #faf6ef;
+  --paper-2:    #f1e8d8;
+  --paper-3:    #e7dcc7;
+  --ink:        #17120d;
+  --ink-soft:   #4a3f33;
+  --walnut:     #6e421a;
+  --oak:        #b4722c;
+  --oak-light:  #e8b578;
+  --rule:       #cdbfa6;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+           Georgia, "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --measure: 34rem;
+  --pad: clamp(1.125rem, 5vw, 4.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;         /* 17px */
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+@media (min-width: 60em) {
+  html { scroll-padding-top: 5.5rem; }
+}
+
+img, svg { max-width: 100%; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p { margin: 0 0 1rem; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--walnut); }
+
+:focus-visible {
+  outline: 3px solid var(--walnut);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 50;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.85rem 1.25rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+.skip:focus { left: 0.5rem; top: 0.5rem; }
+
+/* ---------- shared bits -------------------------------------------------- */
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--walnut);
+  margin: 0 0 1rem;
+}
+.eyebrow--light { color: var(--oak-light); }
+
+.textlink {
+  font-weight: 600;
+  color: var(--walnut);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+}
+.textlink::after { content: " \2192"; }
+.textlink:hover { color: var(--ink); }
+
+/* ---------- masthead ----------------------------------------------------- */
+
+.masthead {
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.masthead__inner {
+  padding: 0.9rem var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* The wordmark is plain text: the name set in two weights, nothing more. */
+.wordmark {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  align-self: flex-start;
+  min-height: 44px;
+  line-height: 44px;
+}
+.wordmark__a { font-weight: 600; }
+.wordmark__b {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--walnut);
+}
+.wordmark--foot { color: var(--paper); }
+.wordmark--foot .wordmark__b { color: var(--oak-light); }
+
+.nav ul,
+.foot__nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink-soft);
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+.nav a:hover {
+  color: var(--ink);
+  background: var(--paper-2);
+}
+.nav a[aria-current="true"] {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--paper-2);
+}
+
+@media (min-width: 60em) {
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .masthead__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 0.5rem;
+  }
+}
+
+/* ---------- hero --------------------------------------------------------- */
+
+.hero {
+  padding: clamp(2rem, 6vw, 5rem) var(--pad) clamp(2.5rem, 6vw, 5rem);
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero__text { max-width: var(--measure); }
+
+h1 {
+  font-size: clamp(2.75rem, 9vw, 4.75rem);
+  margin: 0 0 1.25rem;
+}
+
+.lede {
+  font-family: var(--serif);
+  font-size: clamp(1.1875rem, 2.6vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 30ch;
+}
+
+.hero__next { margin: 0.5rem 0 1.75rem; }
+
+.facts {
+  margin: 0;
+  display: grid;
+  gap: 0;
+  border-top: 2px solid var(--ink);
+}
+.facts__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.facts dt {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.facts dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.hero__figure { margin: 0; }
+
+.plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Small screens crop to the planks themselves: the marginal notes on the
+     drawing would be too small to read, and the caption says the same thing. */
+  aspect-ratio: 620 / 440;
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+}
+@media (max-width: 55.99em) {
+  .plan__callouts,
+  .plan__arrowlabel { display: none; }
+}
+@media (min-width: 56em) {
+  .plan { aspect-ratio: 860 / 516; }
+}
+.plan__label {
+  font-family: var(--mono);
+  font-size: 13px;
+  fill: var(--ink);
+}
+.hero__figure figcaption {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-top: 0.75rem;
+  max-width: 44ch;
+  border-left: 3px solid var(--oak);
+  padding-left: 0.85rem;
+}
+
+@media (min-width: 62em) {
+  .hero {
+    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+  .hero__figure { margin-top: 2.5rem; }   /* offset column, editorial drop */
+}
+
+/* ---------- dark statement band ------------------------------------------ */
+
+.band {
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(2.5rem, 7vw, 5.5rem) var(--pad);
+}
+.band__inner { max-width: 68rem; margin: 0 auto; }
+
+.statement {
+  font-size: clamp(1.5rem, 4.2vw, 2.75rem);
+  line-height: 1.18;
+  max-width: 26ch;
+  margin: 0 0 2rem;
+}
+.band__cols {
+  display: grid;
+  gap: 1.5rem;
+  color: #ded3c2;
+  border-top: 1px solid #4a3f33;
+  padding-top: 1.75rem;
+}
+@media (min-width: 48em) {
+  .band__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+@media (min-width: 62em) {
+  .band__cols { margin-left: 30%; }       /* offset text block */
+}
+
+/* ---------- preparing for an estimate ------------------------------------ */
+
+.prep { padding: clamp(2.5rem, 7vw, 5.5rem) var(--pad); }
+
+.prep__head {
+  max-width: 68rem;
+  margin: 0 auto clamp(2rem, 5vw, 3.25rem);
+}
+.prep__head h2 {
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  margin-bottom: 1.25rem;
+}
+.prep__intro {
+  max-width: 48ch;
+  font-size: 1.0625rem;
+  color: var(--ink-soft);
+}
+@media (min-width: 62em) {
+  .prep__intro { margin-left: 30%; }
+}
+
+.steps {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 68rem;
+  counter-reset: step;
+}
+
+.step {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding: clamp(1.5rem, 4vw, 2.25rem) 0;
+  border-top: 1px solid var(--rule);
+}
+.step:last-child { border-bottom: 1px solid var(--rule); }
+
+.step__num {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  letter-spacing: 0.1em;
+  color: var(--walnut);
+  margin: 0;
+}
+
+.step__body h3 {
+  font-size: clamp(1.25rem, 3.2vw, 1.75rem);
+  margin: 0 0 0.6rem;
+}
+.step__body p { max-width: 54ch; }
+
+.step__note {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--walnut);
+  border-left: 3px solid var(--oak);
+  padding-left: 0.8rem;
+  margin: 0.9rem 0 0;
+  max-width: 34ch;
+}
+
+@media (min-width: 62em) {
+  /* marginal notes in a true outer column */
+  .step {
+    grid-template-columns: 4.5rem minmax(0, 1fr) 15rem;
+    align-items: start;
+  }
+  .step__num { padding-top: 0.45rem; }
+  .step__note {
+    margin: 0.45rem 0 0;
+    border-left-width: 2px;
+  }
+  /* alternate the rhythm so the list is not a stack of identical rows */
+  .step:nth-child(even) .step__body { padding-left: 2.5rem; }
+}
+
+/* ---------- checklist ---------------------------------------------------- */
+
+.checklist {
+  background: var(--paper-2);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: clamp(2.5rem, 7vw, 5rem) var(--pad);
+}
+.checklist__inner {
+  max-width: 68rem;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+.checklist__head h2 {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  margin: 0 0 1rem;
+}
+.checklist__head p {
+  max-width: 42ch;
+  color: var(--ink-soft);
+}
+
+.ticks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  align-self: start;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+.ticks li {
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1rem;
+}
+.ticks li:last-child { border-bottom: 0; }
+.ticks li::before {
+  content: "\2713";
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.18rem;
+  border: 2px solid var(--ink);
+  color: var(--walnut);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (min-width: 56em) {
+  .checklist__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+  .ticks { margin-top: 0.75rem; }
+}
+
+/* ---------- service area -------------------------------------------------- */
+
+.area {
+  padding: clamp(2.5rem, 7vw, 5rem) var(--pad);
+  max-width: 68rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+.area__text { max-width: 46ch; }
+.area__text h2 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  margin: 0 0 1rem;
+}
+.area__text p { color: var(--ink-soft); }
+
+.area__zip {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 15vw, 8rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  margin: 0;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--oak);
+  text-align: right;
+}
+
+@media (min-width: 56em) {
+  .area { grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; }
+}
+
+/* ---------- footer -------------------------------------------------------- */
+
+.foot {
+  background: var(--ink);
+  color: #ded3c2;
+  padding: clamp(2rem, 5vw, 3rem) var(--pad);
+}
+.foot__inner {
+  max-width: 68rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+.foot__line {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+.foot__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.7rem 0 0;
+  margin-right: 0.5rem;
+  color: var(--oak-light);
+  font-size: 0.9375rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.foot__nav a:hover { color: var(--paper); }
+
+@media (min-width: 56em) {
+  .foot__inner {
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    column-gap: 2.5rem;
+  }
+  .foot__nav { grid-column: 1 / -1; }
+}
+
+/* ---------- motion -------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
